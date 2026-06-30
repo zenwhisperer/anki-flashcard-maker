@@ -20,9 +20,10 @@ import json
 import re
 import sys
 import os
+import hashlib
+import time
 import html as html_mod
 import yaml
-
 from pygments import highlight
 from pygments.lexers import CppLexer
 from pygments.formatters import HtmlFormatter
@@ -60,20 +61,31 @@ def ensure_deck_exists(deck_name):
         print(f"  [NEW DECK] {deck_name}")
 
 
-# ---------- 代码高亮 ----------
+# Pygments 缓存：相同代码块不重复高亮
+_HIGHLIGHT_CACHE = {}
+
 
 def highlight_code(code):
     code = html_mod.unescape(code)
     if not code.strip():
         return ""
+
+    # 基于 hash 检查缓存
+    code_hash = hashlib.md5(code.encode()).hexdigest()
+    if code_hash in _HIGHLIGHT_CACHE:
+        return _HIGHLIGHT_CACHE[code_hash]
+
     try:
-        return highlight(code, CppLexer(), PYGMENTS_FORMATTER)
+        result = highlight(code, CppLexer(), PYGMENTS_FORMATTER)
     except Exception:
-        return html_mod.escape(code)
+        result = html_mod.escape(code)
+
+    _HIGHLIGHT_CACHE[code_hash] = result
+    return result
 
 
 def process_content(back_raw):
-    """处理答案正文：代码块用 Pygments 高亮，文本区域 \n → <br>"""
+    """处理答案正文：代码块用 Pygments 高亮（带缓存），文本区域 \n → <br>"""
     placeholders = []
 
     def save_code(match):
@@ -255,34 +267,28 @@ def main():
         except Exception as e:
             print(f"  [WARN] 创建牌组失败 [{deck_name}]: {e}")
 
-    # 同步
-    print(f"\n[INFO] 开始同步...")
+    # ====== 批量同步（性能优化关键）======
+    print(f"\n[INFO] 批量推送中...")
+    t0 = time.time()
 
-    success = 0
-    duplicate = 0
-    failed = 0
-
+    notes_payload = []
     for front_html, back_html, deck_name, tags in all_cards:
-        note = {
+        notes_payload.append({
             "deckName": deck_name,
             "modelName": MODEL_NAME,
             "fields": {"Front": front_html, "Back": back_html},
             "tags": tags,
-        }
-        try:
-            note_id = anki_request("addNote", {"note": note})
-            print(f"  [OK] [{deck_name}] {note_id} - {front_html[:50]}...")
-            success += 1
-        except Exception as e:
-            err_msg = str(e)
-            if "duplicate" in err_msg.lower():
-                print(f"  [SKIP] 重复 - {front_html[:50]}...")
-                duplicate += 1
-            else:
-                print(f"  [FAIL] {err_msg} - {front_html[:50]}...")
-                failed += 1
+        })
 
-    print(f"\n=== 同步完成 ===\n  新增 {success} | 跳过(重复) {duplicate} | 失败 {failed}")
+    try:
+        result = anki_request("addNotes", {"notes": notes_payload})
+        # result 是一个列表，每个元素要么是 noteId，要么是 null（重复）
+        added = sum(1 for r in result if r is not None)
+        dups = sum(1 for r in result if r is None)
+        elapsed = time.time() - t0
+        print(f"\n=== 同步完成 ({elapsed:.1f}s) ===\n  新增 {added} | 跳过(重复) {dups} | 缓存命中 {len(_HIGHLIGHT_CACHE)}")
+    except Exception as e:
+        print(f"\n[ERROR] 批量同步失败: {e}")
 
 
 if __name__ == "__main__":
