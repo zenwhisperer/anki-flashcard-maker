@@ -1,0 +1,12 @@
+{
+  "anki.ankiConnectPort": 8765,
+
+  // 可选: 设置 Anki for VSCode 扩展的行为
+  "anki.defaultDeck": "Default",
+  "anki.defaultNoteType": "BasicWithHighlightVSCode",
+
+  // 文件关联：将 .anki.md 视为 Anki 卡片文件
+  "files.associations": {
+    "*.anki.md": "markdown"
+  }
+}

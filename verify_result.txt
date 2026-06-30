@@ -1,0 +1,51 @@
+Total vscode-tagged notes: 10
+
+--- Card 1 (ID: 1782794193625) ---
+  Front: <h3>责任链模式 (Chain of Responsibility) 的核心思想？</h3>
+  Back: <br><b>使多个对象都有机会处理请求，避免请求的发送者和接收者之间的耦合。将这些对象连成一条链，沿链传递请求直到有对象处理它。</b><br><br><br><br><b>真实类比：</b>审批流
+  Tags: ['behavioral', 'design-patterns', 'vscode']
+
+--- Card 2 (ID: 1782794195704) ---
+  Front: <h3>命令模式 (Command) 解决了什么问题？</h3>
+  Back: <br><b>将请求封装为对象，从而可用不同的请求参数化客户端、支持请求排队/记录日志/撤销操作。</b><br><br><br><br><b>适用场景：</b>遥控器（不同按钮绑定不同命令）、撤销/
+  Tags: ['behavioral', 'design-patterns', 'vscode']
+
+--- Card 3 (ID: 1782794197763) ---
+  Front: <h3>迭代器模式 (Iterator) 的核心思想？</h3>
+  Back: <br><b>提供一种方法顺序访问聚合对象中的各个元素，而不暴露其内部表示。</b><br><br><br><br><b>Python 原生支持：</b>`__iter__` + `__next__`
+  Tags: ['behavioral', 'design-patterns', 'vscode']
+
+--- Card 4 (ID: 1782794199837) ---
+  Front: <h3>中介者模式 (Mediator) 解决了什么问题？</h3>
+  Back: <br><b>用一个中介对象来封装一系列对象之间的交互，使各对象不需要显式地相互引用，从而降低耦合。</b><br><br><br><br><b>真实类比：</b>聊天室服务（用户不直接发消息给彼此，
+  Tags: ['behavioral', 'design-patterns', 'vscode']
+
+--- Card 5 (ID: 1782794201925) ---
+  Front: <h3>备忘录模式 (Memento) 的核心思想？</h3>
+  Back: <br><b>在不破坏封装性的前提下，捕获一个对象的内部状态，并在对象之外保存这个状态，以便之后恢复。</b><br><br><br><br><b>适用场景：</b>编辑器撤销（Undo）、游戏存档、
+  Tags: ['behavioral', 'design-patterns', 'vscode']
+
+--- Card 6 (ID: 1782794203987) ---
+  Front: <h3>观察者模式 (Observer) 的核心思想？</h3>
+  Back: <br><b>定义对象之间的一对多依赖关系，当一个对象状态改变时，所有依赖它的对象都自动收到通知并更新。</b><br><br><br><br><b>又名：</b>发布-订阅（Pub-Sub）。<br
+  Tags: ['behavioral', 'design-patterns', 'vscode']
+
+--- Card 7 (ID: 1782794206110) ---
+  Front: <h3>观察者模式与发布-订阅模式的区别？</h3>
+  Back: <br><b>观察者模式：</b>Subject 和 Observer 是直接耦合的（Subject 维护 Observer 列表，同步调用）。<br><br><b>发布-订阅模式：</b>Publi
+  Tags: ['behavioral', 'design-patterns', 'vscode']
+
+--- Card 8 (ID: 1782794208302) ---
+  Front: <h3>状态模式 (State) 解决了什么问题？</h3>
+  Back: <br><b>允许对象在其内部状态改变时改变它的行为，对象看起来似乎修改了它的类。</b><br><br><br><br><b>适用场景：</b>消除庞大的 if-else/switch 状态判断，将
+  Tags: ['behavioral', 'design-patterns', 'vscode']
+
+--- Card 9 (ID: 1782794210364) ---
+  Front: <h3>策略模式 (Strategy) 解决了什么问题？</h3>
+  Back: <br><b>定义一系列算法，把它们一个个封装起来，并使它们可以相互替换。策略模式使算法独立于使用它的客户端而变化。</b><br><br><br><br><b>与状态模式的区别：</b>策略由客户端
+  Tags: ['behavioral', 'design-patterns', 'vscode']
+
+--- Card 10 (ID: 1782794212425) ---
+  Front: <h3>模板方法模式 (Template Method) 的核心思想？</h3>
+  Back: <br><b>在一个方法中定义算法的骨架（模板），将一些步骤延迟到子类中实现。子类可以不改变算法结构，重新定义某些步骤。</b><br><br><br><br><b>核心原则：</b>好莱坞原则——"
+  Tags: ['behavioral', 'design-patterns', 'vscode']
