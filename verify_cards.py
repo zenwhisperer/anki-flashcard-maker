@@ -31,15 +31,18 @@ with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
 
 # 查询所有带 vscode 标签的卡片
 note_ids = anki_request("findNotes", {"query": "tag:vscode"})
+if not isinstance(note_ids, list):
+    write(f"Unexpected findNotes result: {note_ids}")
+    note_ids = []
 write(f"Total vscode-tagged notes: {len(note_ids)}")
 
 if note_ids:
     notes_info = anki_request("notesInfo", {"notes": note_ids})
     for i, note in enumerate(notes_info, 1):
-        front = note["fields"]["Front"]["value"]
-        back = note["fields"]["Back"]["value"]
+        front = note.get("fields", {}).get("Front", {}).get("value", "")
+        back = note.get("fields", {}).get("Back", {}).get("value", "")
         tags = note.get("tags", [])
-        write(f"\n--- Card {i} (ID: {note['noteId']}) ---")
+        write(f"\n--- Card {i} (ID: {note.get('noteId', 'unknown')}) ---")
         write(f"  Front: {front[:100]}")
         write(f"  Back: {back[:100]}")
         write(f"  Tags: {tags}")
